@@ -122,6 +122,16 @@ cp .env.example .env  # add your API keys
 docker compose run --rm tradingagents
 ```
 
+### Local web UI (Docker)
+
+This fork includes a browser-based research console for configuring runs and reading saved reports:
+
+```bash
+docker compose up --build tradingagents-ui
+```
+
+Open `http://localhost:8501`. Reports persist in the local `reports` folder. See [docs/UI.md](docs/UI.md) for Windows and Ollama instructions.
+
 For local models with Ollama:
 ```bash
 docker compose --profile ollama run --rm tradingagents-ollama

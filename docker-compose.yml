@@ -5,8 +5,25 @@ services:
       - .env
     volumes:
       - tradingagents_data:/home/appuser/.tradingagents
+      - ./reports:/home/appuser/app/reports
     tty: true
     stdin_open: true
+
+  tradingagents-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    env_file:
+      - .env
+    environment:
+      - TRADINGAGENTS_RESULTS_DIR=/home/appuser/app/reports/runtime
+      - TRADINGAGENTS_UI_REPORTS_DIR=/home/appuser/app/reports
+    volumes:
+      - tradingagents_data:/home/appuser/.tradingagents
+      - ./reports:/home/appuser/app/reports
+    ports:
+      - "8501:8501"
+    restart: unless-stopped
 
   ollama:
     image: ollama/ollama:latest
@@ -24,6 +41,7 @@ services:
       - OLLAMA_BASE_URL=http://ollama:11434/v1
     volumes:
       - tradingagents_data:/home/appuser/.tradingagents
+      - ./reports:/home/appuser/app/reports
     depends_on:
       - ollama
     tty: true
@@ -34,3 +52,4 @@ services:
 volumes:
   tradingagents_data:
   ollama_data:
+
