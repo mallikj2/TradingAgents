@@ -123,15 +123,17 @@ def new_analysis_page() -> None:
         acknowledged = st.checkbox(
             "I understand this is research output, not financial advice or an automated trade."
         )
-        submitted = st.form_submit_button(
-            "Run analysis", type="primary", use_container_width=True, disabled=not acknowledged
-        )
+        submitted = st.form_submit_button("Run analysis", type="primary", use_container_width=True)
 
     ready, readiness = provider_readiness(provider)
     (st.success if ready else st.warning)(readiness)
 
     if not submitted:
         st.info("Recommended first test: AAPL, all analysts, one debate round, one risk round.")
+        return
+
+    if not acknowledged:
+        st.warning("Confirm the research-use acknowledgement before running an analysis.")
         return
 
     request = RunRequest(
